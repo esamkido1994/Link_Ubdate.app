@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>روابط التحديثات المهمة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+        
+        :root {
+            --primary: #ff9800;
+            --primary-light: #ffb74d;
+            --primary-dark: #f57c00;
+            --secondary: #00bcd4;
+            --accent: #e91e63;
+            --bg-dark: #0a0e17;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --text-muted: #64748b;
+            --shadow-glow: 0 0 30px rgba(255, 152, 0, 0.15);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.4);
+            --gradient-primary: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            --gradient-bg: linear-gradient(180deg, #0a0e17 0%, #0f1729 50%, #0a0e17 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            background: var(--gradient-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Particles */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 152, 0, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -150px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 188, 212, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -150px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: 30px 20px 20px;
+            text-align: center;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 11px;
+            color: var(--primary-light);
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 50%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Marquee */
+        .marquee-container {
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(90deg, transparent, rgba(255, 152, 0, 0.08), transparent);
+            border-top: 1px solid rgba(255, 152, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 152, 0, 0.15);
+            padding: 10px 0;
+            margin: 0 20px 30px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+            font-size: 12px;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .marquee-text i {
+            color: var(--accent);
+            margin: 0 5px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+        .section:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 0 5px;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            flex-grow: 1;
+        }
+
+        .section-count {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .link-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s;
+        }
+
+        .link-card:hover::before,
+        .link-card:active::before {
+            left: 100%;
+        }
+
+        .link-card:hover,
+        .link-card:active {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 152, 0, 0.3);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-float), 0 0 30px rgba(255, 152, 0, 0.1);
+        }
+
+        .link-card:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 152, 0, 0.05));
+            border: 1px solid rgba(255, 152, 0, 0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .link-card:hover .card-icon {
+            background: var(--gradient-primary);
+            transform: rotate(5deg) scale(1.1);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+        }
+
+        .link-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .link-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .link-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .link-arrow {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .link-card:hover .link-arrow {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        /* Contact Button - Small & Professional */
+        .contact-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            color: #25d366;
+            margin-bottom: 6px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-shadow: 0 0 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: contactPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes contactPulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(37, 211, 102, 0.6); }
+        }
+
+        .contact-btn:hover,
+        .contact-btn:active {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .contact-btn i {
+            font-size: 24px;
+            color: white;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 152, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 152, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header class="header">
+        <div class="header-badge">
+            <i class="fas fa-bolt"></i>
+            <span>بوابة التحميل الذكية</span>
+        </div>
+        <h1 class="header-title">روابط التحديثات</h1>
+        <p class="header-subtitle">جميع الروابط المهمة في مكان واحد</p>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            <i class="fas fa-code"></i> تم التطوير بواسطة عصام الحداد <i class="fas fa-heart"></i> /جميع الروابط محدثة بإستمرار <i class="fas fa-sync"></i>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-wifi"></i></div>
+                <span class="section-title">إدارة الشبكات</span>
+                <span class="section-count">2</span>
+            </div>
+            <div class="cards-grid">
+                <a href="http://192.168.1.1" class="link-card">
+                    <div class="card-icon">⚙️</div>
+                    <div class="link-content">
+                        <div class="link-title">إعدادات المودم TP-Link</div>
+                        <div class="link-desc">تغيير كلمة المرور والإعدادات</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://adsl.yemen.net.ye/login" class="link-card">
+                    <div class="card-icon">💰</div>
+                    <div class="link-content">
+                        <div class="link-title">استعلام رصيد يمن نت</div>
+                        <div class="link-desc">الموقع الرسمي للاستعلام</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fab fa-whatsapp"></i></div>
+                <span class="section-title">واتساب Messenger</span>
+                <span class="section-count">2</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://m.apkpure.com/whatsapp-android/com.whatsapp" class="link-card">
+                    <div class="card-icon">💬</div>
+                    <div class="link-content">
+                        <div class="link-title">واتساب ماسنجر</div>
+                        <div class="link-desc">تحميل من APKPure</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://whatsapp-messenger.ar.uptodown.com/android" class="link-card">
+                    <div class="card-icon">📥</div>
+                    <div class="link-content">
+                        <div class="link-title">واتساب ماسنجر</div>
+                        <div class="link-desc">تحميل من Uptodown</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-briefcase"></i></div>
+                <span class="section-title">واتساب Business</span>
+                <span class="section-count">2</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://m.apkpure.com/whatsapp-business-app/com.whatsapp.w4b" class="link-card">
+                    <div class="card-icon">💼</div>
+                    <div class="link-content">
+                        <div class="link-title">واتساب الأعمال</div>
+                        <div class="link-desc">تحميل من APKPure</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://whatsapp-business.ar.uptodown.com/android" class="link-card">
+                    <div class="card-icon">📂</div>
+                    <div class="link-content">
+                        <div class="link-title">واتساب الأعمال</div>
+                        <div class="link-desc">تحميل من Uptodown</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-gamepad"></i></div>
+                <span class="section-title">الألعاب الإلكترونية</span>
+                <span class="section-count">2</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://m.apkpure.com/ar/pubg-mobile-for-android-2025/com.tencent.ig" class="link-card">
+                    <div class="card-icon">🎮</div>
+                    <div class="link-content">
+                        <div class="link-title">PUBG Mobile</div>
+                        <div class="link-desc">الإصدار العالمي - APKPure</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://m.apkpure.com/efootball-2026-mobile-android-app/jp.konami.pesam" class="link-card">
+                    <div class="card-icon">⚽</div>
+                    <div class="link-content">
+                        <div class="link-title">eFootball 2026</div>
+                        <div class="link-desc">كرة القدم العالمية - APKPure</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- القسم الأول: واتساب Plus+GB+OG -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-magic"></i></div>
+                <span class="section-title">الواتسابات المعدلة: عمر+Plus+GB+OG</span>
+                <span class="section-count">2</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://t.me/ALMBRMG_ALMHTRF2019" class="link-card">
+                    <div class="card-icon">✈️</div>
+                    <div class="link-content">
+                        <div class="link-title">تحديث واتسابات:Plus-GB-OG من التليجرام</div>
+                        <div class="link-desc">Plus+GB+OG</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://app.9aleh.com/?m=1" class="link-card">
+                    <div class="card-icon">🌐</div>
+                    <div class="link-content">
+                        <div class="link-title">تحديث واتسابات:Plus-GB-OG من المتصفح</div>
+                        <div class="link-desc">Plus+GB+OG</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- القسم الثاني: تحديثات واتساب عمر -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-magic"></i></div>
+                <span class="section-title">تحديثات واتساب عمر</span>
+                <span class="section-count">2</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://t.me/Whatsapp_OB" class="link-card">
+                    <div class="card-icon">✈️</div>
+                    <div class="link-content">
+                        <div class="link-title">تحديث واتساب عمر من قناة التلجرام</div>
+                        <div class="link-desc">https://t.me/Whatsapp_OB</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://tech1.altib-albadil.com/" class="link-card">
+                    <div class="card-icon">🌐</div>
+                    <div class="link-content">
+                        <div class="link-title">تحديث واتساب عمر من المتصفح</div>
+                        <div class="link-desc">https://tech1.altib-albadil.com/</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-film"></i></div>
+                <span class="section-title">الأفلام والمسلسلات</span>
+                <span class="section-count">9</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://tv8.egydead.live/" class="link-card">
+                    <div class="card-icon">🎬</div>
+                    <div class="link-content">
+                        <div class="link-title">إيجي ديد</div>
+                        <div class="link-desc">أفلام ومسلسلات عربية</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://asd.pics/home7/" class="link-card">
+                    <div class="card-icon">🍿</div>
+                    <div class="link-content">
+                        <div class="link-title">عرب سيد</div>
+                        <div class="link-desc">محتوى عربي متنوع</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://fitnur.com/alooytv" class="link-card">
+                    <div class="card-icon">📺</div>
+                    <div class="link-content">
+                        <div class="link-title">علوي تي في</div>
+                        <div class="link-desc">AlooyTv - محتوى متنوع</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://cimalina.live/" class="link-card">
+                    <div class="card-icon">🎭</div>
+                    <div class="link-content">
+                        <div class="link-title">سيما لينا</div>
+                        <div class="link-desc">مسلسلات تركية مترجمة</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://w1.anime4up.rest/home8/" class="link-card">
+                    <div class="card-icon">👺</div>
+                    <div class="link-content">
+                        <div class="link-title">إنمي فور أب</div>
+                        <div class="link-desc">أنمي مترجم عربي</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://shahidd4u.com/" class="link-card">
+                    <div class="card-icon">🎥</div>
+                    <div class="link-content">
+                        <div class="link-title">شاهد فور يو</div>
+                        <div class="link-desc">أفلام ومسلسلات</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://myycima.world/" class="link-card">
+                    <div class="card-icon">📽️</div>
+                    <div class="link-content">
+                        <div class="link-title">ماي سيما</div>
+                        <div class="link-desc">أفلام ومسلسلات</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://z.3isk.news/" class="link-card">
+                    <div class="card-icon">❤️</div>
+                    <div class="link-content">
+                        <div class="link-title">قصة عشق</div>
+                        <div class="link-desc">مسلسلات تركية</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+                <a href="https://r.cimalight.co/main19" class="link-card">
+                    <div class="card-icon">✨</div>
+                    <div class="link-content">
+                        <div class="link-title">سيما لايت</div>
+                        <div class="link-desc">محتوى متنوع</div>
+                    </div>
+                    <i class="fas fa-chevron-left link-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-label">
+            <i class="fas fa-comments"></i>
+            تواصل مع المطور
+        </div>
+        <a href="https://wa.me/967737145554" class="contact-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+</body>
+</html>
